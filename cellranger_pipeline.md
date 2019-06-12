@@ -7,4 +7,11 @@ Along the five piplines avaliable in Cell Ranger, we will be using the following
 *   cellranger-dna mkfastq   
 	*   Which uses the illumina *bcl2fastq* and correctly demultiplex the 10x genomics samples to FASTQ files.   
   
+  
+**Terminology**  
+*   Sample:  
+	*   A seupenstion of cells extracted from a single source. eg: blood, liver tissue   
+*   Library:  
+	*   single sample prepared from 10x barcoded sequencing.  
+  
 
