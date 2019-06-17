@@ -51,7 +51,8 @@ Options:
 ```  
 
 For a `cellranger mkfastq ` run a csv samplesheet is needed.  It should contain Lane, Sample and Index columns.  
-```Lane,Sample,Index
+```
+Lane,Sample,Index
 1,ISC,SI-GA-G1
 2,ISC,SI-GA-G1
 3,ISC,SI-GA-G1
@@ -87,9 +88,9 @@ module load bcl2fastq/2.20
 module load cellranger/2.1.1
 
 cellranger mkfastq --id=sample1 \
-        --run=Files \
+        --run=../Files \
         --csv=cellranger_sample1.csv \
-        --output-dir=outs \
+        --output-dir=FASTQ_OUTS \
         --localcores=8 \
         --localmem=40
 ```  
