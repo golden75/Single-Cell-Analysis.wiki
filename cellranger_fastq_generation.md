@@ -95,4 +95,35 @@ cellranger mkfastq --id=sample1 \
         --localmem=40
 ```  
 
-This will produce the output files in `
+This will produce the output files in:  
+```
+FASTQ_OUTS/HWC3FBGX9/
+├── ISC
+│   ├── ISC_S1_L001_I1_001.fastq.gz
+│   ├── ISC_S1_L001_R1_001.fastq.gz
+│   ├── ISC_S1_L001_R2_001.fastq.gz
+│   ├── ISC_S1_L002_I1_001.fastq.gz
+│   ├── ISC_S1_L002_R1_001.fastq.gz
+│   ├── ISC_S1_L002_R2_001.fastq.gz
+│   ├── ISC_S1_L003_I1_001.fastq.gz
+│   ├── ISC_S1_L003_R1_001.fastq.gz
+│   ├── ISC_S1_L003_R2_001.fastq.gz
+│   ├── ISC_S1_L004_I1_001.fastq.gz
+│   ├── ISC_S1_L004_R1_001.fastq.gz
+│   └── ISC_S1_L004_R2_001.fastq.gz
+└── organoid
+    ├── organoid_S2_L001_I1_001.fastq.gz
+    ├── organoid_S2_L001_R1_001.fastq.gz
+    ├── organoid_S2_L001_R2_001.fastq.gz
+    ├── organoid_S2_L002_I1_001.fastq.gz
+    ├── organoid_S2_L002_R1_001.fastq.gz
+    ├── organoid_S2_L002_R2_001.fastq.gz
+    ├── organoid_S2_L003_I1_001.fastq.gz
+    ├── organoid_S2_L003_R1_001.fastq.gz
+    ├── organoid_S2_L003_R2_001.fastq.gz
+    ├── organoid_S2_L004_I1_001.fastq.gz
+    ├── organoid_S2_L004_R1_001.fastq.gz
+    └── organoid_S2_L004_R2_001.fastq.gz
+```  
+
+
