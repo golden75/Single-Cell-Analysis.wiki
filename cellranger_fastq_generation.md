@@ -3,7 +3,7 @@
 First step of the workflow is to demultiplexing the sequencer files which are called BCL files (basecall files).   
 In here it will create *fastq* files for each of the flowcells. During the run it will be using Illumina `bcl2fastq` program to do the conversion.  
   
-*   This will recongnize the well A1 in the samplesheet as SI-GA-A1, and merge the sequences with the four oligos (GGTTTACT, CTAAACGG, TCGGCGTC, AACCGTAA) into fastq files.  
+*   This will recongnize the well (A1) in the samplesheet as SI-GA-A1, and merge the sequences with the four oligos (GGTTTACT, CTAAACGG, TCGGCGTC, AACCGTAA) into fastq files.  
   
 In this run, I have two 10x libraries, which each was created using a individual chip channel. This was then multiplexed into a single flowcell, which after sequencing will give the BCL files.   
 Then using the `mkfastq` pipeline, it will be seperated into each individula library of FASTQ files.   
@@ -50,7 +50,16 @@ Options:
 
 ```  
 
-For a `cellranger mkfastq ` run a csv samplesheet is needed.  It should contain Lane, Sample and Index columns.  
+
+In this current run, the once the single-cell taging had been done, the Illumina sequencing was done using Next-Seq System, which had 4 lanes.  
+So the two samples (ISC, organoid) were mutiplexed (mixed and put into the each of the lanes), to be sequenced.  Where the two sampes had the following index-id:  
+```
+ISC        SI-GA-G1
+organoid   SI-GA-H1
+```  
+To summerize the run, all 4 lanes had the above two samples, sequenced. 
+
+Now for a `cellranger mkfastq ` run a csv samplesheet is needed.  It should contain Lane, Sample and Index columns.  
 ```
 Lane,Sample,Index
 1,ISC,SI-GA-G1
@@ -62,8 +71,8 @@ Lane,Sample,Index
 3,organoid,SI-GA-H1
 4,organoid,SI-GA-H1
 ```   
-**Lane**: lanes of the flowcell to process.  
-**Sample**: Sample name, this will be the prefix to all ghe generated FASTQ, and will corresponds to the ``--sample`` arguemnt inall down stream analysis.  
+**Lane** :  lanes of the flowcell to process.  
+**Sample**   : Sample name, this will be the prefix to all ghe generated FASTQ, and will corresponds to the ``--sample`` arguemnt inall down stream analysis.  
 **index**: 10x sample index set that was used in the library construction. eg: SI-GA-G1   
   
   
@@ -74,7 +83,7 @@ Lane,Sample,Index
 #SBATCH -n 1
 #SBATCH -N 1
 #SBATCH -c 8
-#SBATCH --mem=30G
+#SBATCH --mem=40G
 #SBATCH --partition=general
 #SBATCH --qos=general
 #SBATCH --mail-type=ALL
