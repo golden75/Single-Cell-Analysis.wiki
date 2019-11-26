@@ -1,4 +1,4 @@
-## FASTQ File Generation Using Cellranger mkfastq   
+# FASTQ File Generation Using Cellranger mkfastq   
   
 First step of the workflow is to demultiplexing the sequencer files which are called BCL files (basecall files).   
 In here it will create *fastq* files for each of the flowcells. During the run it will be using Illumina `bcl2fastq` program to do the conversion.  
@@ -76,7 +76,8 @@ Lane,Sample,Index
 **index**: 10x sample index set that was used in the library construction. eg: SI-GA-G1   
   
   
-### cellranger mkfastq command   
+##  cellranger mkfastq command   
+
 ```bash
 #!/bin/bash
 #SBATCH --job-name=cellranger_mkfastq
